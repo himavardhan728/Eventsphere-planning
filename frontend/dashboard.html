@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – EventSphere</title>
+  <meta name="description" content="EventSphere Dashboard – Manage your events, venues, resources and attendees."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="sponsors.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="bokeh-container" id="bokehContainer"></div>
+
+  <!-- ══ APP SHELL ══════════════════════════════════════ -->
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR ─────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-sphere"></div>
+        <div class="logo-text-wrap">
+          <span class="logo-title">EventSphere</span>
+          <span class="logo-sub">Smart Event Planning &amp; Resource Management System</span>
+        </div>
+      </div>
+
+            <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="events.html" class="nav-item" id="nav-events">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Events
+        </a>
+        <a href="venues.html" class="nav-item" id="nav-venues">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          Venues
+        </a>
+        <a href="resources.html" class="nav-item" id="nav-resources">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Resources
+        </a>
+        <a href="attendees.html" class="nav-item" id="nav-attendees">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Attendees
+        </a>
+        <a href="vendors.html" class="nav-item" id="nav-vendors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Vendors
+        </a>
+        <a href="sponsors.html" class="nav-item" id="nav-sponsors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Sponsors
+        </a>
+        <a href="notifications.html" class="nav-item" id="nav-notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Notifications
+        </a>
+        <a href="scheduling.html" class="nav-item" id="nav-scheduling">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Scheduling
+        </a>
+        <a href="reports.html" class="nav-item" id="nav-reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reports
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a href="#" class="nav-item" id="nav-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <a href="index.html" class="nav-item nav-logout" id="nav-logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ── MAIN CONTENT ─────────────────────────────────── -->
+    <div class="main-content">
+
+      <!-- ── TOP BAR ──────────────────────────────────────── -->
+      <header class="topbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search events, venues, resources..."/>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn notif-btn" id="notifBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge">1</span>
+          </button>
+
+          <div class="user-pill" id="userPill">
+            <div class="user-avatar">H</div>
+            <div class="user-info">
+              <span class="user-name">Hima Vardhan</span>
+              <span class="user-role">Organizer</span>
+            </div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── PAGE BODY ──────────────────────────────────────── -->
+      <div class="page-body">
+
+        <!-- Welcome Row -->
+        <div class="welcome-row">
+          <div>
+            <h1 class="welcome-title">Welcome back, <span class="text-blue">Hima Vardhan</span> 👋</h1>
+            <p class="welcome-sub">Here's what's happening with your events today.</p>
+          </div>
+          <div class="welcome-actions">
+            <div class="date-chip" id="dateChip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="currentDate">Thu, 16 Oct 2026</span>
+            </div>
+            <button class="btn-create-event" id="createEventBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Create Event
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STAT CARDS ──────────────────────────────────── -->
+        <div class="stat-grid">
+          <div class="stat-card" id="stat-events">
+            <div class="stat-icon si-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Events</span>
+              <span class="stat-value" data-target="12">0</span>
+              <span class="stat-trend positive">↑ +2 this month</span>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-venues">
+            <div class="stat-icon si-teal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Venues</span>
+              <span class="stat-value" data-target="8">0</span>
+              <span class="stat-trend neutral">🏛 3 available</span>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-resources">
+            <div class="stat-icon si-orange">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Resources</span>
+              <span class="stat-value" data-target="24">0</span>
+              <span class="stat-trend warning">6 in use</span>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-attendees">
+            <div class="stat-icon si-purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Attendees</span>
+              <span class="stat-value" data-target="156">0</span>
+              <span class="stat-trend positive">↑ +12%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MIDDLE ROW ──────────────────────────────────── -->
+        <div class="middle-row">
+
+          <!-- Upcoming Events -->
+          <div class="panel upcoming-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Upcoming Events</h2>
+              <a href="#" class="view-all-link" id="viewAllEventsLink">View All →</a>
+            </div>
+            <div class="event-list">
+
+              <div class="event-row">
+                <div class="event-thumb tech-thumb"></div>
+                <div class="event-details">
+                  <span class="event-name">Tech Conference 2026</span>
+                  <span class="event-time">Oct 18, 2026 • 9:00 AM</span>
+                  <span class="event-place">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Main Auditorium
+                  </span>
+                </div>
+                <span class="event-badge badge-confirmed">Confirmed</span>
+              </div>
+
+              <div class="event-row">
+                <div class="event-thumb college-thumb"></div>
+                <div class="event-details">
+                  <span class="event-name">College Fest</span>
+                  <span class="event-time">Oct 25, 2026 • 10:00 AM</span>
+                  <span class="event-place">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Open Ground
+                  </span>
+                </div>
+                <span class="event-badge badge-planning">Planning</span>
+              </div>
+
+              <div class="event-row">
+                <div class="event-thumb ai-thumb"></div>
+                <div class="event-details">
+                  <span class="event-name">AI Workshop</span>
+                  <span class="event-time">Nov 5, 2026 • 11:00 AM</span>
+                  <span class="event-place">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Seminar Hall
+                  </span>
+                </div>
+                <span class="event-badge badge-confirmed">Confirmed</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Real-Time Analytics Panel (Event Statistics, Budget Utilization, Event Categories) -->
+          <div class="panel chart-panel" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="panel-header" style="margin-bottom:0;">
+              <h2 class="panel-title">Event Statistics</h2>
+              <span class="chart-period-select" style="font-size:0.75rem;">Live Database</span>
+            </div>
+            <div style="position:relative;height:165px;width:100%;">
+              <canvas id="dashEventStatsChart"></canvas>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">
+              <div>
+                <div style="font-size:0.78rem;font-weight:600;color:#cbd5e1;margin-bottom:6px;text-align:center;">Budget Utilization</div>
+                <div style="position:relative;height:125px;width:100%;">
+                  <canvas id="dashBudgetPieChart"></canvas>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;font-weight:600;color:#cbd5e1;margin-bottom:6px;text-align:center;">Event Categories</div>
+                <div style="position:relative;height:125px;width:100%;">
+                  <canvas id="dashCategoryPieChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activities -->
+          <div class="panel activity-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Recent Activities</h2>
+              <a href="#" class="view-all-link" id="viewAllActivitiesLink">View All →</a>
+            </div>
+            <div class="activity-list">
+
+              <div class="activity-row">
+                <div class="activity-icon ai-blue">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div class="activity-info">
+                  <span class="activity-title">New event created</span>
+                  <span class="activity-sub">Tech Conference 2026</span>
+                </div>
+                <span class="activity-time">10 mins ago</span>
+              </div>
+
+              <div class="activity-row">
+                <div class="activity-icon ai-teal">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+                </div>
+                <div class="activity-info">
+                  <span class="activity-title">Venue booked</span>
+                  <span class="activity-sub">Main Auditorium</span>
+                </div>
+                <span class="activity-time">1 hour ago</span>
+              </div>
+
+              <div class="activity-row">
+                <div class="activity-icon ai-orange">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </div>
+                <div class="activity-info">
+                  <span class="activity-title">Resource allocated</span>
+                  <span class="activity-sub">Projector, Sound System</span>
+                </div>
+                <span class="activity-time">2 hours ago</span>
+              </div>
+
+              <div class="activity-row">
+                <div class="activity-icon ai-purple">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+                <div class="activity-info">
+                  <span class="activity-title">New attendee registered</span>
+                  <span class="activity-sub">Rahul Kumar</span>
+                </div>
+                <span class="activity-time">3 hours ago</span>
+              </div>
+
+              <div class="activity-row">
+                <div class="activity-icon ai-red">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </div>
+                <div class="activity-info">
+                  <span class="activity-title">Vendor request received</span>
+                  <span class="activity-sub">Fresh Bites Catering</span>
+                </div>
+                <span class="activity-time">5 hours ago</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── SUBMITTED SPONSORSHIP REQUESTS (ADMIN / ORGANIZER DASHBOARD) ── -->
+        <div class="panel sponsors-dash-panel" style="margin-top: 24px; padding: 22px 24px; border-radius: 18px; background: rgba(13, 22, 41, 0.55); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);">
+          <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom: 16px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <h2 class="panel-title" style="margin:0; font-size:1.15rem; font-weight:700; color:#f8fafc;">Submitted Sponsorship Requests</h2>
+                <span class="status-badge pending" id="dashPendingBadge" style="font-size:0.72rem; padding:2px 8px;">0 Pending</span>
+              </div>
+              <p style="font-size:0.83rem; color:var(--text-muted); margin:4px 0 0 0;">Review submitted sponsorship requests, approve capital commitments, or keep under review.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="action-btn primary-btn btn-send-request" id="dashOpenSponsorModalBtn" style="padding:8px 16px; font-size:0.82rem;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>+ Submit Sponsor Request</span>
+              </button>
+              <a href="sponsors.html" class="view-all-link" style="font-size:0.85rem; color:#60a5fa; text-decoration:none; font-weight:600;">Open Full Sponsor Hub →</a>
+            </div>
+          </div>
+
+          <div class="table-container" style="overflow-x:auto;">
+            <table class="glass-table" id="dashSponsorsTable" style="width:100%;">
+              <thead>
+                <tr>
+                  <th>Sponsor &amp; Company</th>
+                  <th>Contact Person</th>
+                  <th>Target Event</th>
+                  <th>Investment</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Admin / Organizer Options</th>
+                </tr>
+              </thead>
+              <tbody id="dashSponsorsTableBody">
+                <tr>
+                  <td colspan="6" class="loading-cell" style="text-align:center; padding:30px; color:rgba(148,163,184,0.7);">
+                    Loading submitted sponsor requests...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── QUICK ACTION CARDS ──────────────────────────── -->
+        <div class="quick-cards">
+          <div class="quick-card" id="qc-events">
+            <div class="qc-img events-img"></div>
+            <div class="qc-overlay"></div>
+            <div class="qc-content">
+              <div class="qc-icon-title">
+                <div class="qc-icon qi-blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <strong>Manage Events</strong>
+              </div>
+              <p>Create, update and schedule your events.</p>
+              <button class="qc-arrow" aria-label="Go to Manage Events">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-card" id="qc-venues">
+            <div class="qc-img venues-img"></div>
+            <div class="qc-overlay"></div>
+            <div class="qc-content">
+              <div class="qc-icon-title">
+                <div class="qc-icon qi-teal">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+                </div>
+                <strong>Manage Venues</strong>
+              </div>
+              <p>View and book venues with availability.</p>
+              <button class="qc-arrow" aria-label="Go to Manage Venues">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-card" id="qc-resources">
+            <div class="qc-img resources-img"></div>
+            <div class="qc-overlay"></div>
+            <div class="qc-content">
+              <div class="qc-icon-title">
+                <div class="qc-icon qi-orange">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </div>
+                <strong>Allocate Resources</strong>
+              </div>
+              <p>Manage equipment, staff and other resources.</p>
+              <button class="qc-arrow" aria-label="Go to Allocate Resources">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-card" id="qc-schedule">
+            <div class="qc-img schedule-img"></div>
+            <div class="qc-overlay"></div>
+            <div class="qc-content">
+              <div class="qc-icon-title">
+                <div class="qc-icon qi-blue2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <strong>View Schedule</strong>
+              </div>
+              <p>Check timeline, prevent conflicts and manage slots.</p>
+              <button class="qc-arrow" aria-label="Go to View Schedule">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end page-body -->
+    </div><!-- end main-content -->
+  </div><!-- end app-shell -->
+
+  <!-- ── MODAL: NEW SPONSORSHIP REQUEST (WITH SEND REQUEST BUTTON) ── -->
+  <div class="modal-overlay" id="newSponsorModal" aria-hidden="true">
+    <div class="modal-card modal-glass modal-md">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <div class="modal-icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <div>
+            <h2 class="modal-title">New Sponsorship Request</h2>
+            <span class="modal-subtitle">Submit partner investment proposal</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeNewSponsorModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="newSponsorForm">
+        <div class="modal-body form-body">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="sponsorNameInput">Sponsor / Brand Name <span class="required">*</span></label>
+              <input type="text" id="sponsorNameInput" required class="form-input" placeholder="e.g. Google Cloud"/>
+            </div>
+            <div class="form-group flex-1">
+              <label for="companyNameInput">Company / Organization <span class="required">*</span></label>
+              <input type="text" id="companyNameInput" required class="form-input" placeholder="e.g. Alphabet Inc."/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="contactPersonInput">Contact Person <span class="required">*</span></label>
+              <input type="text" id="contactPersonInput" required class="form-input" placeholder="Full Name"/>
+            </div>
+            <div class="form-group flex-1">
+              <label for="emailInput">Email Address <span class="required">*</span></label>
+              <input type="email" id="emailInput" required class="form-input" placeholder="partner@company.com"/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="phoneInput">Phone Number</label>
+              <input type="tel" id="phoneInput" class="form-input" placeholder="+91 98765 43210"/>
+            </div>
+            <div class="form-group flex-1">
+              <label for="investmentAmountInput">Investment Amount (₹) <span class="required">*</span></label>
+              <input type="number" id="investmentAmountInput" required min="1000" step="500" class="form-input" placeholder="e.g. 150000"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eventSelectInput">Target Event <span class="required">*</span></label>
+            <select id="eventSelectInput" required class="form-input">
+              <option value="">-- Select Event --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="investmentPurposeInput">Investment Purpose / Scope of Deliverables</label>
+            <textarea id="investmentPurposeInput" rows="3" class="form-input form-textarea" placeholder="Detail sponsorship tier, branding entitlements, booth space, keynote slot..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="action-btn secondary-btn" id="cancelNewSponsorBtn">Cancel</button>
+          <button type="submit" class="action-btn primary-btn btn-send-request" id="submitNewSponsorBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span>Send Request</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── MODAL: CONFIRM ACTION (ACCEPT / PENDING / REJECT) ── -->
+  <div class="modal-overlay" id="confirmActionModal" aria-hidden="true">
+    <div class="modal-card modal-glass modal-sm">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <div class="modal-icon-badge" id="confirmIconBadge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+            <span class="modal-subtitle" id="confirmModalSubtitle">Approval System</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeConfirmModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="confirm-message" id="confirmMessageText">
+          Are you sure you want to proceed with this action?
+        </p>
+        <div class="confirm-highlight-box glass-subcard" id="confirmHighlightBox">
+          <div class="confirm-sponsor-name" id="confirmSponsorName">—</div>
+          <div class="confirm-amount" id="confirmSponsorAmount">—</div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="action-btn secondary-btn" id="cancelConfirmBtn">Cancel</button>
+        <button class="action-btn primary-btn" id="executeConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST CONTAINER ──────────────────────────────── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="dashboard.js"></script>
+  <script src="profile-sync.js"></script>
+</body>
+</html>

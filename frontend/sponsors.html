@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sponsors Management – EventSphere</title>
+  <meta name="description" content="Manage event sponsors, partner capital, proposals and approval workflows in EventSphere."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="vendors.css"/>
+  <link rel="stylesheet" href="sponsors.css"/>
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="bokeh-container" id="bokehContainer"></div>
+
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR ─────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-sphere"></div>
+        <div class="logo-text-wrap">
+          <span class="logo-title">EventSphere</span>
+          <span class="logo-sub">Smart Event Planning &amp; Resource Management System</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" id="nav-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="events.html" class="nav-item" id="nav-events">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Events
+        </a>
+        <a href="venues.html" class="nav-item" id="nav-venues">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          Venues
+        </a>
+        <a href="resources.html" class="nav-item" id="nav-resources">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Resources
+        </a>
+        <a href="attendees.html" class="nav-item" id="nav-attendees">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Attendees
+        </a>
+        <a href="vendors.html" class="nav-item" id="nav-vendors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Vendors
+        </a>
+        <a href="sponsors.html" class="nav-item active" id="nav-sponsors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Sponsors
+        </a>
+        <a href="notifications.html" class="nav-item" id="nav-notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Notifications
+        </a>
+        <a href="scheduling.html" class="nav-item" id="nav-scheduling">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Scheduling
+        </a>
+        <a href="reports.html" class="nav-item" id="nav-reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reports
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a href="#" class="nav-item" id="nav-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <a href="index.html" class="nav-item nav-logout" id="nav-logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ── MAIN CONTENT ─────────────────────────────────── -->
+    <div class="main-content">
+
+      <!-- ── TOP BAR ──────────────────────────────────────── -->
+      <header class="topbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" id="topSearchInput" placeholder="Search sponsors, events, partners..."/>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn notif-btn" id="notifBtn" title="Notifications Center" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+
+          <div class="topbar-divider"></div>
+
+          <div class="user-profile" id="userProfileBtn">
+            <div class="user-avatar" id="userAvatar">A</div>
+            <div class="user-info">
+              <span class="user-name" id="topUserName">System Admin</span>
+              <span class="user-role" id="topUserRole">Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── SPONSORS HEADER PANEL ───────────────────────── -->
+      <section class="vendors-header-panel sponsors-header">
+        <div class="header-left">
+          <div class="live-badge sponsor-badge">
+            <span class="pulse-dot"></span>
+            <span>Partner Ecosystem • Sponsor Dashboard</span>
+          </div>
+          <h1 class="page-title">Sponsor Dashboard &amp; Management</h1>
+          <p class="page-sub">Submit partner proposals, review incoming sponsorship requests, approve capital commitments, or keep requests under review.</p>
+        </div>
+        <div class="header-actions">
+          <button class="action-btn secondary-btn" id="refreshSponsorsBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button class="action-btn primary-btn btn-send-request" id="openNewSponsorModalBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span>+ Send Sponsor Request</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ── KPI METRICS CARDS ───────────────────────────── -->
+      <div class="vendor-kpi-grid sponsors-kpi-grid">
+        <div class="vendor-kpi-card" id="kpiCardTotal">
+          <div class="kpi-icon-wrap icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Total Sponsors</span>
+            <span class="kpi-val" id="kpiTotalSponsors">0</span>
+            <span class="kpi-sub">Across all scheduled events</span>
+          </div>
+        </div>
+
+        <div class="vendor-kpi-card" id="kpiCardPending">
+          <div class="kpi-icon-wrap icon-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Pending Requests</span>
+            <span class="kpi-val text-amber" id="kpiPendingRequests">0</span>
+            <span class="kpi-sub">Awaiting Admin/Organizer review</span>
+          </div>
+        </div>
+
+        <div class="vendor-kpi-card" id="kpiCardApproved">
+          <div class="kpi-icon-wrap icon-green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Approved Sponsors</span>
+            <span class="kpi-val text-emerald" id="kpiApprovedSponsors">0</span>
+            <span class="kpi-sub">Active partner commitments</span>
+          </div>
+        </div>
+
+        <div class="vendor-kpi-card" id="kpiCardRejected">
+          <div class="kpi-icon-wrap icon-red">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Rejected Requests</span>
+            <span class="kpi-val text-rose" id="kpiRejectedRequests">0</span>
+            <span class="kpi-sub">Declined proposals</span>
+          </div>
+        </div>
+
+        <div class="vendor-kpi-card" id="kpiCardInvestment">
+          <div class="kpi-icon-wrap icon-purple">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Approved Capital</span>
+            <span class="kpi-val text-blue" id="kpiTotalInvestment">₹0</span>
+            <span class="kpi-sub">Confirmed sponsorship funds</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FILTER & SEARCH TOOLBAR ─────────────────────── -->
+      <div class="sponsors-toolbar glass-panel">
+        <div class="status-filter-group" role="tablist">
+          <button class="status-tab active" data-status="all" id="tabAll">
+            All <span class="tab-count" id="countAll">0</span>
+          </button>
+          <button class="status-tab" data-status="pending" id="tabPending">
+            Pending <span class="tab-count tab-count-pending" id="countPending">0</span>
+          </button>
+          <button class="status-tab" data-status="approved" id="tabApproved">
+            Approved <span class="tab-count tab-count-approved" id="countApproved">0</span>
+          </button>
+          <button class="status-tab" data-status="rejected" id="tabRejected">
+            Rejected <span class="tab-count tab-count-rejected" id="countRejected">0</span>
+          </button>
+        </div>
+
+        <div class="filter-controls-right">
+          <div class="search-box-wrap">
+            <svg class="search-box-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="sponsorSearchInput" class="filter-input" placeholder="Search sponsor, company, email, event..."/>
+          </div>
+
+          <select id="eventFilterSelect" class="filter-select">
+            <option value="">All Events</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ── SPONSORS TABLE / LIST ───────────────────────── -->
+      <div class="sponsors-table-card glass-panel">
+        <div class="table-container">
+          <table class="glass-table" id="sponsorsTable">
+            <thead>
+              <tr>
+                <th>Sponsor &amp; Company</th>
+                <th>Contact Details</th>
+                <th>Target Event</th>
+                <th>Investment</th>
+                <th>Submission Date</th>
+                <th>Status</th>
+                <th style="text-align: right;">Admin / Organizer Options</th>
+              </tr>
+            </thead>
+            <tbody id="sponsorsTableBody">
+              <!-- Dynamically rendered rows -->
+              <tr>
+                <td colspan="7" class="loading-cell">
+                  <div class="table-spinner"></div>
+                  <span>Loading sponsor records from SQLite database...</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /app-shell -->
+
+  <!-- ── MODAL: SPONSOR DETAILS ────────────────────────── -->
+  <div class="modal-overlay" id="sponsorDetailsModal" aria-hidden="true">
+    <div class="modal-card modal-glass modal-lg">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <div class="modal-icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <h2 class="modal-title" id="detailCompanyName">Sponsor Details</h2>
+            <span class="modal-subtitle" id="detailSponsorName">Sponsorship Proposal Record</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeDetailsModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="details-grid">
+
+          <div class="detail-card glass-subcard">
+            <span class="detail-label">Investment Amount</span>
+            <div class="detail-hero-amount" id="detailAmount">₹0</div>
+            <span class="detail-tag" id="detailEventBadge">Target Event</span>
+          </div>
+
+          <div class="detail-card glass-subcard">
+            <span class="detail-label">Current Status</span>
+            <div id="detailStatusBadge" style="margin-top: 8px;"></div>
+            <div class="review-meta" id="detailReviewMeta" style="margin-top: 8px;">
+              <!-- Reviewer info populated if reviewed -->
+            </div>
+          </div>
+
+          <div class="detail-card glass-subcard full-width">
+            <span class="detail-label">Investment Purpose / Deliverables</span>
+            <p class="detail-text" id="detailPurpose">None specified</p>
+          </div>
+
+          <div class="detail-card glass-subcard">
+            <span class="detail-label">Contact Person</span>
+            <div class="detail-val" id="detailContactPerson">—</div>
+            <div class="detail-subval" id="detailContactEmail">—</div>
+            <div class="detail-subval" id="detailContactPhone">—</div>
+          </div>
+
+          <div class="detail-card glass-subcard">
+            <span class="detail-label">Associated Event Details</span>
+            <div class="detail-val" id="detailEventTitle">—</div>
+            <div class="detail-subval" id="detailEventDate">—</div>
+            <div class="detail-subval" id="detailEventType">—</div>
+          </div>
+
+          <div class="detail-card glass-subcard full-width">
+            <span class="detail-label">Submission Timestamp</span>
+            <div class="detail-subval" id="detailCreatedAt">—</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="modal-footer" id="detailsModalFooter">
+        <!-- Direct action buttons if pending -->
+        <button class="action-btn secondary-btn" id="closeDetailsBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL: CONFIRM ACTION (ACCEPT / REJECT) ────────── -->
+  <div class="modal-overlay" id="confirmActionModal" aria-hidden="true">
+    <div class="modal-card modal-glass modal-sm">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <div class="modal-icon-badge" id="confirmIconBadge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+            <span class="modal-subtitle" id="confirmModalSubtitle">Approval System</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeConfirmModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="confirm-message" id="confirmMessageText">
+          Are you sure you want to proceed with this action?
+        </p>
+        <div class="confirm-highlight-box glass-subcard" id="confirmHighlightBox">
+          <div class="confirm-sponsor-name" id="confirmSponsorName">—</div>
+          <div class="confirm-amount" id="confirmSponsorAmount">—</div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="action-btn secondary-btn" id="cancelConfirmBtn">Cancel</button>
+        <button class="action-btn primary-btn" id="executeConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL: NEW SPONSORSHIP REQUEST ────────────────── -->
+  <div class="modal-overlay" id="newSponsorModal" aria-hidden="true">
+    <div class="modal-card modal-glass modal-md">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <div class="modal-icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <div>
+            <h2 class="modal-title">New Sponsorship Request</h2>
+            <span class="modal-subtitle">Submit partner investment proposal</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeNewSponsorModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="newSponsorForm">
+        <div class="modal-body form-body">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="sponsorNameInput">Sponsor / Brand Name <span class="required">*</span></label>
+              <input type="text" id="sponsorNameInput" required class="form-input" placeholder="e.g. Google Cloud"/>
+            </div>
+            <div class="form-group flex-1">
+              <label for="companyNameInput">Company / Organization <span class="required">*</span></label>
+              <input type="text" id="companyNameInput" required class="form-input" placeholder="e.g. Alphabet Inc."/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="contactPersonInput">Contact Person <span class="required">*</span></label>
+              <input type="text" id="contactPersonInput" required class="form-input" placeholder="Full Name"/>
+            </div>
+            <div class="form-group flex-1">
+              <label for="emailInput">Email Address <span class="required">*</span></label>
+              <input type="email" id="emailInput" required class="form-input" placeholder="partner@company.com"/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="phoneInput">Phone Number</label>
+              <input type="tel" id="phoneInput" class="form-input" placeholder="+91 98765 43210"/>
+            </div>
+            <div class="form-group flex-1">
+              <label for="investmentAmountInput">Investment Amount (₹) <span class="required">*</span></label>
+              <input type="number" id="investmentAmountInput" required min="1000" step="500" class="form-input" placeholder="e.g. 150000"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eventSelectInput">Target Event <span class="required">*</span></label>
+            <select id="eventSelectInput" required class="form-input">
+              <option value="">-- Select Event --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="investmentPurposeInput">Investment Purpose / Scope of Deliverables</label>
+            <textarea id="investmentPurposeInput" rows="3" class="form-input form-textarea" placeholder="Detail sponsorship tier, branding entitlements, booth space, keynote slot..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="action-btn secondary-btn" id="cancelNewSponsorBtn">Cancel</button>
+          <button type="submit" class="action-btn primary-btn btn-send-request" id="submitNewSponsorBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span>Send Request</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── TOAST CONTAINER ──────────────────────────────── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ── SCRIPTS ──────────────────────────────────────── -->
+  <script src="sponsors.js"></script>
+</body>
+</html>
+

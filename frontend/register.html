@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account - EventSphere</title>
+  <meta name="description"
+    content="Create your EventSphere account to plan, organize, and manage events, venues, and resources." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="bokeh-container" id="bokehContainer"></div>
+
+  <!-- Top Nav -->
+  <nav class="top-nav">
+    <div class="nav-right">
+      <span class="no-account">Already have an account?</span>
+      <a href="index.html" class="btn-create-account" id="signInNavBtn"
+        style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+          <polyline points="10 17 15 12 10 7" />
+          <line x1="15" y1="12" x2="3" y2="12" />
+        </svg>
+        Sign In
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Layout -->
+  <main class="main-layout">
+
+    <!-- LEFT SIDE -->
+    <section class="left-side">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo-area" style="text-decoration:none;">
+        <div class="logo-icon">
+          <div class="logo-sphere"></div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">EventSphere</span>
+          <span class="logo-sub">Smart Event Planning &amp; Resource Management System</span>
+        </div>
+      </a>
+
+      <!-- Hero Text -->
+      <div class="hero-text">
+        <h1>
+          <span class="text-white">Start Your </span><span class="text-blue">Event Journey. </span><br />
+          <span class="text-white">Join EventSphere Today.</span>
+        </h1>
+        <p class="hero-desc">
+          Sign up to coordinate schedules, reserve top venues, allocate resources,
+          and track budgets seamlessly with our real-time smart platform.
+        </p>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="feature-icon fi-purple">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <span>Event<br />Management</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-blue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+            </svg>
+          </div>
+          <span>Venue<br />Management</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-orange">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            </svg>
+          </div>
+          <span>Resource<br />Allocation</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-violet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <span>Attendee<br />Management</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-amber">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </div>
+          <span>Vendor<br />Management</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-cyan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+          </div>
+          <span>Budget &amp;<br />Analytics</span>
+        </div>
+      </div>
+
+      <!-- Event Cards -->
+      <div class="event-cards">
+        <div class="event-card card-small">
+          <div class="card-img-bg card-cultural"></div>
+          <div class="card-overlay"></div>
+          <div class="card-info">
+            <strong>Cultural Fest</strong>
+            <span>Open Ground</span>
+          </div>
+        </div>
+        <div class="event-card card-large">
+          <div class="card-img-bg card-tech"></div>
+          <div class="card-overlay"></div>
+          <div class="card-info">
+            <strong>Tech Conference 2026</strong>
+            <span>Main Auditorium</span>
+          </div>
+        </div>
+        <div class="event-card card-medium">
+          <div class="card-img-bg card-alumni"></div>
+          <div class="card-overlay"></div>
+          <div class="card-info">
+            <strong>Alumni Meet</strong>
+            <span>Convention Center</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SIDE / SIGN UP GLASS CARD -->
+    <section class="right-side">
+      <div class="glass-card">
+
+        <div class="card-header">
+          <h2>Create Account</h2>
+          <p>Join EventSphere as an Organizer, Admin, Vendor, or Attendee</p>
+        </div>
+
+        <!-- Role Tabs -->
+        <div class="role-tabs">
+          <button class="role-tab active" id="tab-organizer" onclick="selectSignupRole(this,'organizer')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="7" r="4" />
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            </svg>
+            <span>Organizer</span>
+          </button>
+          <button class="role-tab" id="tab-admin" onclick="selectSignupRole(this,'admin')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Admin</span>
+          </button>
+          <button class="role-tab" id="tab-vendor" onclick="selectSignupRole(this,'vendor')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>Vendor</span>
+          </button>
+          <button class="role-tab" id="tab-attendee" onclick="selectSignupRole(this,'attendee')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Attendee</span>
+          </button>
+        </div>
+
+        <!-- Attendee Specific Fields (Category, Gender, Phone) -->
+        <div id="attendeeSignupFields" style="display: none;">
+          <div class="form-group form-group-compact">
+            <label for="attendeeSignupCategory">Attendee Category</label>
+            <div class="input-wrap input-wrap-compact">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+              </span>
+              <select id="attendeeSignupCategory"
+                style="width: 100%; background: transparent; border: none; color: #f8fafc; font-size: 13px; padding: 10px 12px 10px 0; outline: none; -webkit-appearance: none; cursor: pointer;">
+                <option value="General" style="background:#0f172a; color:#fff;">General (Regular Audience - Instant
+                  Access)</option>
+                <option value="VIP" style="background:#0f172a; color:#fff;">VIP (Requires Pre-Authorized Record)
+                </option>
+                <option value="Guest" style="background:#0f172a; color:#fff;">Guest (Requires Pre-Authorized Record)
+                </option>
+                <option value="Speaker" style="background:#0f172a; color:#fff;">Speaker (Requires Pre-Authorized Record)
+                </option>
+                <option value="Sponsor" style="background:#0f172a; color:#fff;">Sponsor (Requires Pre-Authorized Record)
+                </option>
+                <option value="Volunteer" style="background:#0f172a; color:#fff;">Volunteer (Requires Pre-Authorized
+                  Record)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="form-group form-group-compact" style="flex: 1;">
+              <label for="attendeeGender">Gender</label>
+              <div class="input-wrap input-wrap-compact">
+                <select id="attendeeGender"
+                  style="width: 100%; background: transparent; border: none; color: #f8fafc; font-size: 13px; padding: 10px 12px; outline: none; -webkit-appearance: none; cursor: pointer;">
+                  <option value="Male" style="background:#0f172a; color:#fff;">Male</option>
+                  <option value="Female" style="background:#0f172a; color:#fff;">Female</option>
+                  <option value="Other" style="background:#0f172a; color:#fff;">Other</option>
+                  <option value="Prefer not to say" style="background:#0f172a; color:#fff;">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-group-compact" style="flex: 1.4;">
+              <label for="attendeePhone">Phone Number</label>
+              <div class="input-wrap input-wrap-compact">
+                <input type="tel" id="attendeePhone" placeholder="+91 9876543210" autocomplete="tel" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vendor Specific Fields (Company, Service Type, Phone) -->
+        <div id="vendorSignupFields" style="display: none;">
+          <div class="form-group form-group-compact">
+            <label for="vendorCompanyInput">Company / Business Name (Optional)</label>
+            <div class="input-wrap input-wrap-compact">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+              </span>
+              <input type="text" id="vendorCompanyInput" placeholder="e.g. Apex Sound & Catering" />
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="form-group form-group-compact" style="flex: 1.2;">
+              <label for="vendorServiceSelect">Service Category</label>
+              <div class="input-wrap input-wrap-compact">
+                <select id="vendorServiceSelect"
+                  style="width: 100%; background: transparent; border: none; color: #f8fafc; font-size: 13px; padding: 10px 12px; outline: none; -webkit-appearance: none; cursor: pointer;">
+                  <option value="Audio & Sound Engineering" style="background:#0f172a; color:#fff;">Audio & Sound</option>
+                  <option value="Catering & Food" style="background:#0f172a; color:#fff;">Catering & Food</option>
+                  <option value="Visual & Lighting" style="background:#0f172a; color:#fff;">Lighting & Visuals</option>
+                  <option value="Security & Logistics" style="background:#0f172a; color:#fff;">Security & Logistics</option>
+                  <option value="Venue Decor & Setup" style="background:#0f172a; color:#fff;">Decor & Setup</option>
+                  <option value="Photography & Media" style="background:#0f172a; color:#fff;">Photography & Media</option>
+                  <option value="General Services" style="background:#0f172a; color:#fff;">General Services</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-group-compact" style="flex: 1;">
+              <label for="vendorPhoneInput">Contact Phone</label>
+              <div class="input-wrap input-wrap-compact">
+                <input type="tel" id="vendorPhoneInput" placeholder="+91 9876543210" autocomplete="tel" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Eligibility Error Banner -->
+        <div id="signupCategoryErrorBanner"
+          style="display:none; background:rgba(239, 68, 68, 0.15); border:1px solid rgba(239, 68, 68, 0.35); border-radius:10px; padding:12px; margin-bottom:14px;">
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <span style="font-size:16px;">⚠️</span>
+            <div style="flex:1;">
+              <div id="signupCategoryErrorMsg"
+                style="color:#fca5a5; font-size:12.5px; line-height:1.4; font-weight:500;"></div>
+              <div style="margin-top:8px; display:flex; gap:8px;">
+                <button type="button" id="signupSwitchToGeneralBtn"
+                  style="background:rgba(59, 130, 246, 0.25); border:1px solid #3b82f6; color:#93c5fd; border-radius:6px; padding:4px 10px; font-size:11.5px; cursor:pointer; font-weight:600;">Continue
+                  with General</button>
+                <button type="button" id="signupReturnCategoryBtn"
+                  style="background:transparent; border:1px solid rgba(255,255,255,0.2); color:#cbd5e1; border-radius:6px; padding:4px 10px; font-size:11.5px; cursor:pointer;">Return
+                  to Categories</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group form-group-compact">
+          <label for="nameInput">Full Name</label>
+          <div class="input-wrap input-wrap-compact">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="7" r="4" />
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              </svg>
+            </span>
+            <input type="text" id="nameInput" placeholder="John Doe" autocomplete="name" required />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group form-group-compact">
+          <label for="emailInput">Email Address</label>
+          <div class="input-wrap input-wrap-compact">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </span>
+            <input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group form-group-compact">
+          <label for="passwordInput">Password</label>
+          <div class="input-wrap input-wrap-compact">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <input type="password" id="passwordInput" placeholder="Create password (min 6 chars)"
+              autocomplete="new-password" required />
+            <button class="eye-btn" id="eyeBtn" type="button"
+              onclick="togglePasswordVisibility('passwordInput','eyeIcon')" aria-label="Toggle password visibility">
+              <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group form-group-compact">
+          <label for="confirmPasswordInput">Confirm Password</label>
+          <div class="input-wrap input-wrap-compact">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <input type="password" id="confirmPasswordInput" placeholder="Confirm your password"
+              autocomplete="new-password" required />
+            <button class="eye-btn" id="eyeBtnConfirm" type="button"
+              onclick="togglePasswordVisibility('confirmPasswordInput','eyeIconConfirm')"
+              aria-label="Toggle confirm password visibility">
+              <svg id="eyeIconConfirm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Terms Agreement -->
+        <div class="remember-row" style="margin-bottom: 16px;">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="termsAgree" checked />
+            <span class="custom-check">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5">
+                <polyline points="2,6 5,9 10,3" />
+              </svg>
+            </span>
+            <span style="font-size: 12.5px;">I agree to the <a href="#"
+                style="color:var(--blue-light); text-decoration:none;"
+                onclick="alert('Terms &amp; Conditions: EventSphere provides smart event planning services in compliance with security and privacy standards.'); return false;">Terms
+                of Service</a> &amp; Privacy Policy</span>
+          </label>
+        </div>
+
+        <!-- Register Button -->
+        <button class="btn-signin" id="signupBtn" onclick="handleSignUp()">
+          Create Account &nbsp;→
+        </button>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>Or sign up with</span>
+        </div>
+
+        <!-- Social Buttons -->
+        <div class="social-row">
+          <button class="social-btn" id="googleSignupBtn" aria-label="Sign up with Google"
+            onclick="showToast('Google registration connected for development!')">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <path fill="#EA4335"
+                d="M5.266 9.765A7.077 7.077 0 0 1 12 4.909c1.69 0 3.218.6 4.418 1.582L19.91 3C17.782 1.145 15.055 0 12 0 7.27 0 3.198 2.698 1.24 6.65l4.026 3.115z" />
+              <path fill="#34A853"
+                d="M16.04 18.013c-1.09.703-2.474 1.078-4.04 1.078a7.077 7.077 0 0 1-6.723-4.823l-4.04 3.067A11.965 11.965 0 0 0 12 24c2.933 0 5.735-1.043 7.834-3l-3.793-2.987z" />
+              <path fill="#4A90D9"
+                d="M19.834 21c2.195-2.048 3.62-5.096 3.62-9 0-.71-.109-1.473-.272-2.182H12v4.637h6.436c-.317 1.559-1.17 2.766-2.395 3.558L19.834 21z" />
+              <path fill="#FBBC05"
+                d="M5.277 14.268A7.12 7.12 0 0 1 4.909 12c0-.782.125-1.533.357-2.235L1.24 6.65A11.934 11.934 0 0 0 0 12c0 1.92.445 3.73 1.237 5.335l4.04-3.067z" />
+            </svg>
+          </button>
+          <button class="social-btn" id="githubSignupBtn" aria-label="Sign up with GitHub"
+            onclick="showToast('GitHub registration connected for development!')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+              <path
+                d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+            </svg>
+          </button>
+          <button class="social-btn" id="microsoftSignupBtn" aria-label="Sign up with Microsoft"
+            onclick="showToast('Microsoft registration connected for development!')">
+            <svg width="20" height="20" viewBox="0 0 21 21">
+              <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+              <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+              <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+              <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="signup.js"></script>
+</body>
+
+</html>

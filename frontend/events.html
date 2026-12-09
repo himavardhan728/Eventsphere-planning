@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Events Management – EventSphere</title>
+  <meta name="description" content="Manage, create and track all your events in EventSphere."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="events.css"/>
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="bokeh-container" id="bokehContainer"></div>
+
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR ─────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-sphere"></div>
+        <div class="logo-text-wrap">
+          <span class="logo-title">EventSphere</span>
+          <span class="logo-sub">Smart Event Planning &amp; Resource Management System</span>
+        </div>
+      </div>
+            <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" id="nav-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="events.html" class="nav-item active" id="nav-events">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Events
+        </a>
+        <a href="venues.html" class="nav-item" id="nav-venues">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          Venues
+        </a>
+        <a href="resources.html" class="nav-item" id="nav-resources">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Resources
+        </a>
+        <a href="attendees.html" class="nav-item" id="nav-attendees">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Attendees
+        </a>
+        <a href="vendors.html" class="nav-item" id="nav-vendors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Vendors
+        </a>
+        <a href="sponsors.html" class="nav-item" id="nav-sponsors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Sponsors
+        </a>
+        <a href="notifications.html" class="nav-item" id="nav-notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Notifications
+        </a>
+        <a href="scheduling.html" class="nav-item" id="nav-scheduling">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Scheduling
+        </a>
+        <a href="reports.html" class="nav-item" id="nav-reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reports
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a href="#" class="nav-item" id="nav-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <a href="index.html" class="nav-item nav-logout" id="nav-logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ── MAIN CONTENT ──────────────────────── -->
+    <div class="main-content">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="topSearchInput" class="search-input" placeholder="Search events, venues, resources..."/>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn notif-btn" id="notifBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge">1</span>
+          </button>
+          <div class="user-pill" id="userPill">
+            <div class="user-avatar">H</div>
+            <div class="user-info">
+              <span class="user-name">Hima Vardhan</span>
+              <span class="user-role">Organizer</span>
+            </div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <div class="page-body ev-page-body">
+
+        <!-- ── PAGE HEADER ──────────────────── -->
+        <div class="ev-header-row">
+          <div class="ev-title-block">
+            <h1 class="ev-title">Events Management</h1>
+            <p class="ev-subtitle">Create, manage and track all your events</p>
+          </div>
+
+          <!-- Stat chips -->
+          <div class="ev-stat-chips">
+            <div class="ev-chip chip-blue" id="chip-total">
+              <div class="chip-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="chip-info">
+                <span class="chip-label">Total Events</span>
+                <span class="chip-value">0</span>
+                <span class="chip-trend" id="chip-total-trend">Live</span>
+              </div>
+            </div>
+            <div class="ev-chip chip-teal" id="chip-upcoming">
+              <div class="chip-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="chip-info">
+                <span class="chip-label">Upcoming</span>
+                <span class="chip-value">0</span>
+              </div>
+            </div>
+            <div class="ev-chip chip-orange" id="chip-ongoing">
+              <div class="chip-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="chip-info">
+                <span class="chip-label">Ongoing</span>
+                <span class="chip-value">0</span>
+              </div>
+            </div>
+            <div class="ev-chip chip-green" id="chip-completed">
+              <div class="chip-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="chip-info">
+                <span class="chip-label">Completed</span>
+                <span class="chip-value">0</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-create-event" id="createEventBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Create Event
+          </button>
+        </div>
+
+        <!-- ── TABLE PANEL ──────────────────── -->
+        <div class="ev-table-panel">
+
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <div class="filter-search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="filterSearch" class="filter-search" placeholder="Search events..."/>
+            </div>
+            <div class="filter-selects">
+              <div class="filter-select" id="typeFilter">
+                <span>All Event Types</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="filter-select" id="statusFilter">
+                <span>All Status</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="filter-select" id="venueFilter">
+                <span>All Venues</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="filter-select date-filter" id="dateFilter">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Select Date Range</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="ev-table-wrap">
+            <table class="ev-table" id="eventsTable">
+              <thead>
+                <tr>
+                  <th class="th-check"><input type="checkbox" id="selectAll" class="table-check"/></th>
+                  <th>Event Details</th>
+                  <th>Date &amp; Time</th>
+                  <th>Venue</th>
+                  <th>Attendees</th>
+                  <th>Budget</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="eventsBody">
+                <!-- rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-bar">
+            <button class="pg-arrow" id="pgPrev" aria-label="Previous page">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="pg-numbers" id="pgNumbers"></div>
+            <button class="pg-arrow" id="pgNext" aria-label="Next page">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <span class="pg-info" id="pgInfo"></span>
+            <div class="pg-per-page">
+              <span id="perPageLabel">8 per page</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- end main-content -->
+  </div><!-- end app-shell -->
+
+  <!-- ══ CREATE EVENT SLIDE PANEL ══════════════ -->
+  <div class="panel-backdrop" id="panelBackdrop"></div>
+  <div class="create-panel" id="createPanel">
+    <div class="cp-header">
+      <h3 class="cp-title">Create New Event</h3>
+      <button class="cp-close" id="cpClose" aria-label="Close panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="cp-tabs">
+      <button class="cp-tab active" id="tab-details" onclick="switchTab('details')">Event Details</button>
+      <button class="cp-tab" id="tab-venue" onclick="switchTab('venue')">Venue &amp; Resources</button>
+      <button class="cp-tab" id="tab-additional" onclick="switchTab('additional')">Additional Info</button>
+    </div>
+
+    <div class="cp-body" id="cpBody">
+
+      <!-- Tab: Event Details -->
+      <div class="cp-tab-content active" id="content-details">
+        <div class="cp-field">
+          <label class="cp-label">Event Title <span class="req">*</span></label>
+          <input type="text" class="cp-input" id="evTitle" placeholder="Enter event title"/>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Event Type <span class="req">*</span></label>
+          <div class="cp-select-wrap">
+            <select class="cp-select" id="evType">
+              <option>Conference</option>
+              <option>Workshop</option>
+              <option>Cultural</option>
+              <option>Hackathon</option>
+              <option>Networking</option>
+              <option>Career</option>
+              <option>Sports</option>
+              <option>Celebration</option>
+            </select>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Event Date <span class="req">*</span></label>
+          <div class="cp-input-icon-wrap">
+            <input type="date" class="cp-input" id="evDate"/>
+            <svg class="cp-input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+        </div>
+        <div class="cp-row-2">
+          <div class="cp-field">
+            <label class="cp-label">Start Time <span class="req">*</span></label>
+            <div class="cp-input-icon-wrap">
+              <input type="time" class="cp-input" id="evStart"/>
+              <svg class="cp-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <div class="cp-field">
+            <label class="cp-label">End Time <span class="req">*</span></label>
+            <div class="cp-input-icon-wrap">
+              <input type="time" class="cp-input" id="evEnd"/>
+              <svg class="cp-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="cp-row-2">
+          <div class="cp-field">
+            <label class="cp-label">Expected Attendees <span class="req">*</span></label>
+            <input type="number" class="cp-input" id="evAttendees" placeholder="100" min="1"/>
+          </div>
+          <div class="cp-field">
+            <label class="cp-label">Budget (₹) <span class="req">*</span></label>
+            <input type="number" class="cp-input" id="evBudget" placeholder="0" min="0"/>
+          </div>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Description</label>
+          <textarea class="cp-textarea" id="evDesc" placeholder="Enter event description..." rows="3"></textarea>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Event Banner</label>
+          <div class="cp-upload-area" id="uploadArea">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+            <span class="upload-text">Click to upload event image</span>
+            <span class="upload-sub">PNG, JPG up to 5MB</span>
+            <input type="file" id="evBanner" accept="image/*" hidden/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Venue & Resources -->
+      <div class="cp-tab-content" id="content-venue">
+        <div class="cp-field">
+          <label class="cp-label">Venue <span class="req">*</span></label>
+          <div class="cp-select-wrap">
+            <select class="cp-select" id="evVenue">
+              <option value="">Select a venue</option>
+              <option>Main Auditorium</option>
+              <option>Open Ground</option>
+              <option>Seminar Hall</option>
+              <option>Innovation Lab</option>
+              <option>Convention Center</option>
+              <option>Exhibition Hall</option>
+              <option>Sports Ground</option>
+            </select>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Resources Required</label>
+          <div class="resource-checks">
+            <label class="res-check"><input type="checkbox" id="rc1"/> <span>Projector</span></label>
+            <label class="res-check"><input type="checkbox" id="rc2"/> <span>Sound System</span></label>
+            <label class="res-check"><input type="checkbox" id="rc3"/> <span>Microphones</span></label>
+            <label class="res-check"><input type="checkbox" id="rc4"/> <span>Lighting</span></label>
+            <label class="res-check"><input type="checkbox" id="rc5"/> <span>Stage Setup</span></label>
+            <label class="res-check"><input type="checkbox" id="rc6"/> <span>Catering</span></label>
+          </div>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Special Requirements</label>
+          <textarea class="cp-textarea" id="evSpecial" placeholder="List any special venue/resource needs..." rows="4"></textarea>
+        </div>
+      </div>
+
+      <!-- Tab: Additional Info -->
+      <div class="cp-tab-content" id="content-additional">
+        <div class="cp-field">
+          <label class="cp-label">Event Organizer</label>
+          <input type="text" class="cp-input" id="evOrganizer" value="Hima Vardhan"/>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Contact Email</label>
+          <input type="email" class="cp-input" id="evContact" placeholder="organizer@example.com"/>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Registration Link</label>
+          <input type="url" class="cp-input" id="evLink" placeholder="https://..."/>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Tags</label>
+          <input type="text" class="cp-input" id="evTags" placeholder="e.g. tech, networking, 2026"/>
+        </div>
+        <div class="cp-field">
+          <label class="cp-label">Visibility</label>
+          <div class="cp-select-wrap">
+            <select class="cp-select" id="evVisibility">
+              <option>Public</option>
+              <option>Private</option>
+              <option>Invite Only</option>
+            </select>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end cp-body -->
+
+    <div class="cp-footer">
+      <button class="cp-btn-cancel" id="cpCancel">Cancel</button>
+      <button class="cp-btn-create" id="cpCreate">Create Event</button>
+    </div>
+  </div>
+
+  <script src="events.js?v=20261024_03"></script>
+  <script src="profile-sync.js?v=20261024_03"></script>
+</body>
+</html>

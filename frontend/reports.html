@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Executive Reports &amp; Analytics – EventSphere</title>
+  <meta name="description" content="Comprehensive overall reports, analytics, attendees, vendors and budget management in EventSphere."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="reports.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="bokeh-container" id="bokehContainer"></div>
+
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR ─────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-sphere"></div>
+        <div class="logo-text-wrap">
+          <span class="logo-title">EventSphere</span>
+          <span class="logo-sub">Smart Event Planning &amp; Resource Management System</span>
+        </div>
+      </div>
+            <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" id="nav-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="events.html" class="nav-item" id="nav-events">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Events
+        </a>
+        <a href="venues.html" class="nav-item" id="nav-venues">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          Venues
+        </a>
+        <a href="resources.html" class="nav-item" id="nav-resources">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Resources
+        </a>
+        <a href="attendees.html" class="nav-item" id="nav-attendees">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Attendees
+        </a>
+        <a href="vendors.html" class="nav-item" id="nav-vendors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Vendors
+        </a>
+        <a href="sponsors.html" class="nav-item" id="nav-sponsors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Sponsors
+        </a>
+        <a href="notifications.html" class="nav-item" id="nav-notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Notifications
+        </a>
+        <a href="scheduling.html" class="nav-item" id="nav-scheduling">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Scheduling
+        </a>
+        <a href="reports.html" class="nav-item active" id="nav-reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reports
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a href="#" class="nav-item" id="nav-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <a href="index.html" class="nav-item nav-logout" id="nav-logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ── MAIN CONTENT ──────────────────────── -->
+    <div class="main-content">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="topSearchInput" class="search-input" placeholder="Search reports, events, attendees, vendors..."/>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn notif-btn" id="notifBtn" title="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge">1</span>
+          </button>
+          <div class="user-pill" id="userPill">
+            <div class="user-avatar">H</div>
+            <div class="user-info">
+              <span class="user-name">Hima Vardhan</span>
+              <span class="user-role">Event Organizer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- REPORT HEADER & TOOLBAR -->
+      <section class="report-header-panel">
+        <div class="report-header-left">
+          <div class="report-badge-live">
+            <span class="live-dot"></span>
+            <span>Live System Analytics</span>
+          </div>
+          <h1 class="report-page-title" id="pageReportHeading">Overall Executive Report</h1>
+          <p class="report-page-sub">Comprehensive cross-system performance, budget allocation, attendee tracking, and resource utilization.</p>
+        </div>
+
+        <div class="report-header-actions">
+          <button class="report-action-btn secondary-btn" id="refreshReportBtn" title="Refresh live data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button class="report-action-btn secondary-btn" id="printReportBtn" title="Print or save as PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Print Report</span>
+          </button>
+          <button class="report-action-btn primary-btn" id="exportCsvBtn" title="Export data to CSV spreadsheet">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- REPORT NAVIGATION TABS -->
+      <div class="report-tabs-bar">
+        <button class="rep-tab-btn active" data-tab="overall">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Overall Report</span>
+        </button>
+        <button class="rep-tab-btn" data-tab="attendees">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Attendees Report</span>
+        </button>
+        <button class="rep-tab-btn" data-tab="vendors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Vendors Report</span>
+        </button>
+        <button class="rep-tab-btn" data-tab="budget">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Budget &amp; Expenses</span>
+        </button>
+        <button class="rep-tab-btn" data-tab="venues">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          <span>Venues &amp; Resources</span>
+        </button>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <!-- TAB 1: OVERALL REPORT VIEW (DEFAULT)                       -->
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <div class="report-tab-pane active" id="pane-overall">
+
+        <!-- 6 KPI STAT CARDS -->
+        <div class="rep-kpi-grid">
+          <div class="rep-kpi-card kpi-blue">
+            <div class="kpi-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Events Tracked</span>
+              <div class="kpi-value-row">
+                <span class="kpi-num" id="kpiTotalEvents">--</span>
+                <span class="kpi-badge badge-green" id="kpiConfirmedEvents">-- Confirmed</span>
+              </div>
+              <span class="kpi-subtext" id="kpiEventsBreakdown">Loading event metrics...</span>
+            </div>
+          </div>
+
+          <div class="rep-kpi-card kpi-cyan">
+            <div class="kpi-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Allocated Budget</span>
+              <div class="kpi-value-row">
+                <span class="kpi-num" id="kpiTotalBudget">--</span>
+              </div>
+              <span class="kpi-subtext" id="kpiAvgBudget">Across all active schedules</span>
+            </div>
+          </div>
+
+          <div class="rep-kpi-card kpi-purple">
+            <div class="kpi-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Actual Expenses</span>
+              <div class="kpi-value-row">
+                <span class="kpi-num" id="kpiTotalExpenses">--</span>
+                <span class="kpi-badge badge-purple" id="kpiSpendPercentage">--% Spent</span>
+              </div>
+              <span class="kpi-subtext" id="kpiRemainingBudget">Remaining: --</span>
+            </div>
+          </div>
+
+          <div class="rep-kpi-card kpi-orange">
+            <div class="kpi-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Attendees Impact</span>
+              <div class="kpi-value-row">
+                <span class="kpi-num" id="kpiExpectedAttendees">--</span>
+                <span class="kpi-badge badge-orange" id="kpiRegisteredAttendees">-- Registered</span>
+              </div>
+              <span class="kpi-subtext" id="kpiAttendeeRate">Expected turnouts tracked</span>
+            </div>
+          </div>
+
+          <div class="rep-kpi-card kpi-teal">
+            <div class="kpi-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Venues &amp; Space Capacity</span>
+              <div class="kpi-value-row">
+                <span class="kpi-num" id="kpiTotalCapacity">--</span>
+                <span class="kpi-badge badge-teal" id="kpiVenueUtil">--% Utilization</span>
+              </div>
+              <span class="kpi-subtext" id="kpiVenuesCount">Available vs Booked spaces</span>
+            </div>
+          </div>
+
+          <div class="rep-kpi-card kpi-pink">
+            <div class="kpi-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Vendors &amp; Contracts</span>
+              <div class="kpi-value-row">
+                <span class="kpi-num" id="kpiTotalVendors">--</span>
+                <span class="kpi-badge badge-green" id="kpiActiveVendors">-- Active</span>
+              </div>
+              <span class="kpi-subtext" id="kpiVendorExpenses">Total vendor billing: --</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- REAL-TIME ANALYTICS PIE CHARTS -->
+        <div class="rep-analytics-row" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 20px;">
+          <div class="rep-glass-panel">
+            <h3 class="panel-subhead">Budget Utilization</h3>
+            <p class="panel-subdesc">Allocated vs. actual expenditure</p>
+            <div style="position:relative;height:210px;width:100%;margin-top:10px;">
+              <canvas id="repBudgetPieChart"></canvas>
+            </div>
+          </div>
+          <div class="rep-glass-panel">
+            <h3 class="panel-subhead">Event Categories</h3>
+            <p class="panel-subdesc">Distribution of created events</p>
+            <div style="position:relative;height:210px;width:100%;margin-top:10px;">
+              <canvas id="repCategoryPieChart"></canvas>
+            </div>
+          </div>
+          <div class="rep-glass-panel">
+            <h3 class="panel-subhead">Expense Breakdown</h3>
+            <p class="panel-subdesc">Actual spending by category</p>
+            <div style="position:relative;height:210px;width:100%;margin-top:10px;">
+              <canvas id="repExpensePieChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISUAL CHARTS & BREAKDOWN SECTION -->
+        <div class="rep-analytics-row">
+          
+          <!-- Category Budget & Expenses -->
+          <div class="rep-glass-panel">
+            <div class="panel-head-flex">
+              <div>
+                <h3 class="panel-subhead">Expense Breakdown by Category</h3>
+                <p class="panel-subdesc">Distribution of itemized expenditures across operational services</p>
+              </div>
+              <span class="panel-pill" id="totalExpensePill">₹0</span>
+            </div>
+            <div class="category-bars-list" id="categoryBarsList">
+              <div class="loading-state">Analyzing budget ledger...</div>
+            </div>
+          </div>
+
+          <!-- Events Breakdown by Type -->
+          <div class="rep-glass-panel">
+            <div class="panel-head-flex">
+              <div>
+                <h3 class="panel-subhead">Events Distribution by Type</h3>
+                <p class="panel-subdesc">Breakdown of planned formats, expected crowds and budget share</p>
+              </div>
+              <span class="panel-pill" id="totalEventsPill">0 Events</span>
+            </div>
+            <div class="type-distribution-grid" id="typeDistributionGrid">
+              <div class="loading-state">Aggregating event types...</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- OVERALL EVENTS MASTER REPORT TABLE -->
+        <div class="rep-glass-panel table-panel">
+          <div class="panel-head-flex">
+            <div>
+              <h3 class="panel-subhead">Overall Events Master Report</h3>
+              <p class="panel-subdesc">Comprehensive ledger showing scheduled events, assigned venues, attendees, budgets, and spent variances</p>
+            </div>
+            <div class="table-search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="eventTableSearch" placeholder="Filter events in table..."/>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="rep-table" id="overallEventsTable">
+              <thead>
+                <tr>
+                  <th>Event Name &amp; Type</th>
+                  <th>Date &amp; Time</th>
+                  <th>Venue</th>
+                  <th>Expected Attendees</th>
+                  <th>Allocated Budget</th>
+                  <th>Actual Expenses</th>
+                  <th>Budget Remaining</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="overallEventsTableBody">
+                <tr><td colspan="8" class="text-center py-4">Loading events summary report...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RECENT ITEMISED EXPENSES REPORT TABLE -->
+        <div class="rep-glass-panel table-panel">
+          <div class="panel-head-flex">
+            <div>
+              <h3 class="panel-subhead">Recent Itemized Expenditure Audit</h3>
+              <p class="panel-subdesc">Verified transaction logs, vendor payouts and expense vouchers</p>
+            </div>
+            <button class="small-pill-btn" id="openAddExpenseBtn" onclick="switchTab('budget')">
+              + Manage Expenses
+            </button>
+          </div>
+
+          <div class="table-container">
+            <table class="rep-table" id="recentExpensesTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Event Association</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Vendor Partner</th>
+                  <th>Amount</th>
+                  <th>Payment Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentExpensesTableBody">
+                <tr><td colspan="7" class="text-center py-4">Loading expenses audit trail...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <!-- TAB 2: ATTENDEES REPORT VIEW                               -->
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <div class="report-tab-pane" id="pane-attendees">
+        <div class="pane-sub-bar">
+          <div>
+            <h2 class="pane-title">Attendee Directory &amp; Registration Logs</h2>
+            <p class="panel-subdesc">All registered attendees, organization affiliations and linked event participations</p>
+          </div>
+          <div class="pane-actions-row">
+            <input type="text" class="sub-search-input" id="attendeeSearchInput" placeholder="Search attendees by name, email, org..."/>
+            <button class="report-action-btn primary-btn" id="addAttendeeBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Attendee</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rep-glass-panel table-panel">
+          <div class="table-container">
+            <table class="rep-table" id="attendeesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Full Name</th>
+                  <th>Email Address</th>
+                  <th>Phone</th>
+                  <th>Organization</th>
+                  <th>Registered Events</th>
+                  <th>Created Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="attendeesTableBody">
+                <tr><td colspan="8" class="text-center py-4">Loading attendee directory...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <!-- TAB 3: VENDORS REPORT VIEW                                 -->
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <div class="report-tab-pane" id="pane-vendors">
+        <div class="pane-sub-bar">
+          <div>
+            <h2 class="pane-title">Vendor Directory &amp; Performance Ledger</h2>
+            <p class="panel-subdesc">Verified supplier network, contracted services, and cumulative disbursement logs</p>
+          </div>
+          <div class="pane-actions-row">
+            <input type="text" class="sub-search-input" id="vendorSearchInput" placeholder="Search vendors by company, service..."/>
+            <button class="report-action-btn primary-btn" id="addVendorBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Vendor</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rep-glass-panel table-panel">
+          <div class="table-container">
+            <table class="rep-table" id="vendorsTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Company Name</th>
+                  <th>Service Category</th>
+                  <th>Contact Person</th>
+                  <th>Contact Email</th>
+                  <th>Phone</th>
+                  <th>Total Disbursed</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vendorsTableBody">
+                <tr><td colspan="9" class="text-center py-4">Loading vendor network...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <!-- TAB 4: BUDGET & EXPENSES VIEW                              -->
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <div class="report-tab-pane" id="pane-budget">
+        <div class="pane-sub-bar">
+          <div>
+            <h2 class="pane-title">Budget Allocation &amp; Expense Ledger</h2>
+            <p class="panel-subdesc">Track itemized disbursements against approved budgets with variance auditing</p>
+          </div>
+          <div class="pane-actions-row">
+            <select class="sub-select-input" id="budgetEventFilter">
+              <option value="">All Events</option>
+            </select>
+            <button class="report-action-btn primary-btn" id="addExpenseBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Record Expense</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rep-glass-panel table-panel">
+          <div class="table-container">
+            <table class="rep-table" id="budgetExpensesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Event</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Vendor</th>
+                  <th>Amount</th>
+                  <th>Expense Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="budgetExpensesTableBody">
+                <tr><td colspan="9" class="text-center py-4">Loading expenses ledger...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <!-- TAB 5: VENUES & RESOURCES VIEW                             -->
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <div class="report-tab-pane" id="pane-venues">
+        <div class="pane-sub-bar">
+          <div>
+            <h2 class="pane-title">Venue Capacity &amp; Resource Allocation Overview</h2>
+            <p class="panel-subdesc">Space occupancy metrics, asset inventory availability, and scheduling coverage</p>
+          </div>
+        </div>
+
+        <div class="rep-glass-panel table-panel">
+          <div class="panel-head-flex">
+            <div>
+              <h3 class="panel-subhead">Venues Utilization &amp; Booking Load</h3>
+              <p class="panel-subdesc">Capacity metrics and event counts hosted per venue</p>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="rep-table" id="venuesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Venue Name</th>
+                  <th>Location</th>
+                  <th>Type &amp; Category</th>
+                  <th>Capacity</th>
+                  <th>Events Hosted</th>
+                  <th>Operational Status</th>
+                </tr>
+              </thead>
+              <tbody id="venuesTableBody">
+                <tr><td colspan="7" class="text-center py-4">Loading venues data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /app-shell -->
+
+  <!-- ── MODAL: ADD ATTENDEE ─────────────────── -->
+  <div class="modal-overlay" id="attendeeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Register New Attendee</h3>
+        <button class="modal-close-btn" id="closeAttendeeModalBtn">&times;</button>
+      </div>
+      <form id="attendeeForm">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" id="attName" class="form-input" placeholder="e.g. Ananya Verma" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <input type="email" id="attEmail" class="form-input" placeholder="e.g. ananya@example.com" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="attPhone" class="form-input" placeholder="e.g. +91 9876543210"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Organization / University</label>
+            <input type="text" id="attOrg" class="form-input" placeholder="e.g. Apex Tech Institute"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Assign to Event (Optional)</label>
+          <select id="attEventSelect" class="form-input">
+            <option value="">-- No initial event --</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="report-action-btn secondary-btn" id="cancelAttendeeBtn">Cancel</button>
+          <button type="submit" class="report-action-btn primary-btn">Save Attendee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── MODAL: ADD VENDOR ───────────────────── -->
+  <div class="modal-overlay" id="vendorModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Onboard New Vendor Partner</h3>
+        <button class="modal-close-btn" id="closeVendorModalBtn">&times;</button>
+      </div>
+      <form id="vendorForm">
+        <div class="form-group">
+          <label class="form-label">Company Name *</label>
+          <input type="text" id="venCompany" class="form-input" placeholder="e.g. Horizon Sound &amp; Audio" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Service Type *</label>
+            <input type="text" id="venService" class="form-input" placeholder="e.g. Catering, Audio, Lighting" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact Person *</label>
+            <input type="text" id="venPerson" class="form-input" placeholder="e.g. Ramesh Chandra" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Contact Email *</label>
+            <input type="email" id="venEmail" class="form-input" placeholder="e.g. ramesh@horizonsound.com" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact Phone</label>
+            <input type="tel" id="venPhone" class="form-input" placeholder="e.g. +91 9876500000"/>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="report-action-btn secondary-btn" id="cancelVendorBtn">Cancel</button>
+          <button type="submit" class="report-action-btn primary-btn">Save Vendor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── MODAL: RECORD EXPENSE ───────────────── -->
+  <div class="modal-overlay" id="expenseModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Record Itemized Expense</h3>
+        <button class="modal-close-btn" id="closeExpenseModalBtn">&times;</button>
+      </div>
+      <form id="expenseForm">
+        <div class="form-group">
+          <label class="form-label">Associated Event *</label>
+          <select id="expEventSelect" class="form-input" required>
+            <option value="">Select Event...</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select id="expCategory" class="form-input" required>
+              <option value="Catering">Catering</option>
+              <option value="Stage &amp; Decor">Stage &amp; Decor</option>
+              <option value="Sound &amp; Audio">Sound &amp; Audio</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Logistics">Logistics</option>
+              <option value="Prizes">Prizes</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amount (₹) *</label>
+            <input type="number" id="expAmount" class="form-input" placeholder="e.g. 45000" min="1" step="0.01" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description / Item Detail *</label>
+          <input type="text" id="expDesc" class="form-input" placeholder="e.g. Sound system line array installation and mixer" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Vendor Partner (Optional)</label>
+            <select id="expVendorSelect" class="form-input">
+              <option value="">Direct / Internal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Status</label>
+            <select id="expStatus" class="form-input">
+              <option value="Approved">Approved</option>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="Estimated">Estimated</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="report-action-btn secondary-btn" id="cancelExpenseBtn">Cancel</button>
+          <button type="submit" class="report-action-btn primary-btn">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="profile-sync.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>

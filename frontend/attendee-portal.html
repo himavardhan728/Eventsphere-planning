@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Ticket - EventSphere</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="attendee-portal.css" />
+</head>
+<body>
+
+  <!-- Ambient Glow & Subtle Grid Backgrounds -->
+  <div class="ambient-bg"></div>
+  <div class="subtle-grid"></div>
+
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <!-- 1. TOPBAR NAVIGATION                                              -->
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <header class="portal-navbar">
+    <a href="#" class="portal-brand" id="brandHomeLink">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <circle cx="8" cy="15" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="15" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">EventSphere</span>
+        <span class="brand-tagline">Smart Event Planning</span>
+      </div>
+    </a>
+
+    <nav class="portal-nav-links">
+      <a href="attendee-home.html" class="nav-link" id="navHome">Home</a>
+      <a href="attendee-portal.html" class="nav-link active" id="navMyTicket">My Ticket</a>
+      <a href="#" class="nav-link" id="navProfile">Profile</a>
+    </nav>
+
+    <div class="portal-user-actions">
+      <button class="notif-bell" id="attendeeNotifBtn" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+        <span class="notif-dot"></span>
+      </button>
+
+      <div class="user-profile-menu" id="userProfileMenu">
+        <div class="user-avatar-circle" id="topbarUserAvatar">R</div>
+        <span class="user-name-text" id="topbarUserName">Rahul Sharma</span>
+        <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+
+        <!-- Dropdown Card -->
+        <div class="user-dropdown-card" id="userDropdownMenu">
+          <div class="dropdown-item" style="font-size: 0.75rem; color: #64748b; pointer-events: none;">Role: Attendee</div>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item" id="dropdownProfileLink">Profile Settings</a>
+          <button type="button" class="dropdown-item" id="attendeeLogoutBtn" style="color: #f87171;">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <!-- 2. MAIN PORTAL BODY                                               -->
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <main class="portal-container">
+
+    <!-- Back to My Tickets Navigation -->
+    <div class="back-nav-bar">
+      <button type="button" class="back-link-btn" id="backToTicketsBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Back to My Tickets</span>
+      </button>
+    </div>
+
+    <!-- 2-Column Responsive Workspace Grid -->
+    <div class="portal-grid">
+
+      <!-- LEFT COLUMN: DIGITAL TICKET PASS -->
+      <section class="ticket-pass-wrapper" aria-label="Digital Ticket">
+        <div class="ticket-pass-card" id="digitalTicketCard">
+
+          <!-- Top Hero Section of Ticket -->
+          <div class="ticket-hero-banner">
+            <div class="hero-left">
+              <div class="ticket-calendar-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                  <polygon points="12 13 13.5 16 17 16.5 14.5 19 15 22.5 12 21 9 22.5 9.5 19 7 16.5 10.5 16" fill="currentColor" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="hero-brand-name">EventSphere</h2>
+                <p class="hero-brand-sub">Plan • Manage • Create Better Events</p>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <h2 class="hero-event-title" id="ticketEventTitle">Tech Conference 2025</h2>
+              <p class="hero-event-tagline">Innovation | Networking | Growth</p>
+            </div>
+          </div>
+
+          <!-- Cutout Notches for Ticket Realistic Appearance -->
+          <div class="ticket-notches">
+            <div class="notch-left"></div>
+            <div class="notch-right"></div>
+          </div>
+
+          <!-- Ticket Main Body -->
+          <div class="ticket-main-body">
+
+            <!-- Attendee & QR Code Showcase Row -->
+            <div class="ticket-attendee-row">
+              <div class="attendee-profile-combo">
+                <div class="attendee-avatar-large">
+                  <span id="ticketAvatarInitial">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="attendee-text-group">
+                  <span class="attendee-caption-label">Attendee Name</span>
+                  <h3 class="attendee-fullname" id="ticketAttendeeName">Rahul Sharma</h3>
+                </div>
+              </div>
+
+              <!-- Digital QR Frame -->
+              <div class="qr-code-showcase">
+                <img id="ticketQrImage" class="qr-code-img" src="" alt="Attendee Ticket QR Code" />
+                <span class="qr-subcaption">Scan this QR code at the event entrance</span>
+              </div>
+            </div>
+
+            <!-- Details 3-Column Tripod -->
+            <div class="ticket-meta-tripod">
+              <div class="meta-column">
+                <span class="meta-icon-wrapper">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </span>
+                <div class="meta-info-block">
+                  <span class="meta-col-label">Event Date</span>
+                  <span class="meta-col-value" id="ticketEventDate">April 26, 2025</span>
+                </div>
+              </div>
+
+              <div class="meta-column">
+                <span class="meta-icon-wrapper">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div class="meta-info-block">
+                  <span class="meta-col-label">Venue</span>
+                  <span class="meta-col-value" id="ticketVenue">Grand Convention Center, New Delhi</span>
+                </div>
+              </div>
+
+              <div class="meta-column">
+                <span class="meta-icon-wrapper">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                    <circle cx="6" cy="12" r="1.5" />
+                    <circle cx="18" cy="12" r="1.5" />
+                    <line x1="10" y1="6" x2="10" y2="18" stroke-dasharray="2 2" />
+                  </svg>
+                </span>
+                <div class="meta-info-block">
+                  <span class="meta-col-label">Ticket ID</span>
+                  <span class="meta-col-value" id="ticketNumberId">EVT1001</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Attendee Category -->
+            <div class="category-row-bar">
+              <div class="category-label-flex">
+                <div class="category-icon-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="12 2 22 12 12 22 2 12" />
+                  </svg>
+                </div>
+                <span>Attendee Category</span>
+              </div>
+              <span class="category-pill-badge" id="ticketCategoryBadge">General</span>
+            </div>
+
+            <!-- Green Registration Confirmed Banner -->
+            <div class="confirmed-status-banner">
+              <div class="confirmed-left">
+                <div class="confirmed-icon-circle">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <span class="confirmed-heading">Registration Confirmed</span>
+              </div>
+              <span class="valid-persons-text">Valid for 1 person</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Download & Print Ticket Action Buttons -->
+        <div class="ticket-actions-bar">
+          <button type="button" class="ticket-btn btn-download-primary" id="downloadTicketBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download Ticket</span>
+          </button>
+
+          <button type="button" class="ticket-btn btn-print-secondary" id="printTicketBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>Print Ticket</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: TICKET VERIFICATION & DETAILS CARD -->
+      <aside class="verification-panel-wrapper" aria-label="Ticket Verification">
+
+        <!-- Top Verification Form Widget -->
+        <div class="glass-box-card">
+          <div class="verify-header-block">
+            <div class="verify-shield-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </div>
+            <div class="verify-title-group">
+              <h3>Ticket Verification</h3>
+              <p>Check if a ticket is valid</p>
+            </div>
+          </div>
+
+          <form id="ticketVerifyForm">
+            <div class="verify-input-wrap">
+              <span class="verify-icon-inline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <circle cx="6" cy="12" r="1.5" />
+                  <circle cx="18" cy="12" r="1.5" />
+                  <line x1="10" y1="6" x2="10" y2="18" stroke-dasharray="2 2" />
+                </svg>
+              </span>
+              <input type="text" id="verifyTicketInput" class="verify-text-input" placeholder="Enter Ticket ID (e.g., EVT1001)" autocomplete="off" />
+            </div>
+
+            <button type="submit" class="verify-submit-button" id="verifySubmitBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <span>Verify Ticket</span>
+            </button>
+          </form>
+
+          <!-- Live Result Badge -->
+          <div class="verify-result-status-card" id="verifyResultCard">
+            <div class="status-check-circle" id="verifyResultIcon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <div class="status-text-wrap">
+              <h4 class="status-header-title" id="verifyResultTitle">Ticket Valid</h4>
+              <p class="status-desc-body" id="verifyResultDesc">This ticket is genuine and can be used for event entry.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Ticket Details Master Ledger -->
+        <div class="glass-box-card">
+          <div class="ticket-details-ledger">
+            <h3 class="ledger-title">Ticket Details</h3>
+
+            <div class="ledger-row">
+              <span class="ledger-key">Ticket ID</span>
+              <span class="ledger-val" id="ledgerTicketId">EVT1001</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-key">Attendee Name</span>
+              <span class="ledger-val" id="ledgerAttendeeName">Rahul Sharma</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-key">Event</span>
+              <span class="ledger-val" id="ledgerEvent">Tech Conference 2025</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-key">Date</span>
+              <span class="ledger-val" id="ledgerDate">April 26, 2025</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-key">Venue</span>
+              <span class="ledger-val" id="ledgerVenue">Grand Convention Center, New Delhi</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-key">Category</span>
+              <span class="ledger-val category-pill-sm" id="ledgerCategory">General</span>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-key">Status</span>
+              <span class="ledger-val status-badge-val" id="ledgerStatus">Valid</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="attendee-portal.js"></script>
+</body>
+</html>

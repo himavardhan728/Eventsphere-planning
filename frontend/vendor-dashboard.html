@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Dashboard – EventSphere</title>
+  <meta name="description" content="EventSphere Vendor Dashboard - View assigned works, manage contracts, receive notifications, and manage vendor profile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor-dashboard.css" />
+</head>
+<body>
+
+  <!-- Ambient Glow & Bokeh Background -->
+  <div class="ambient-glow"></div>
+  <div class="bokeh-container" id="bokehContainer"></div>
+
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <!-- 1. TOPBAR NAVBAR                                                   -->
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <header class="vendor-navbar">
+    <a href="vendor-dashboard.html" class="vendor-brand" id="brandLink">
+      <div class="brand-sphere">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">EventSphere</span>
+        <span class="brand-sub">Vendor Partner Portal</span>
+      </div>
+    </a>
+
+    <!-- Nav Tab Buttons -->
+    <nav class="vendor-nav-links">
+      <button type="button" class="nav-tab-btn active" data-tab="works" id="tabBtnWorks">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+        <span>Assigned Works</span>
+        <span class="tab-badge" id="badgeWorksCount">0</span>
+      </button>
+
+      <button type="button" class="nav-tab-btn" data-tab="notifications" id="tabBtnNotifications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span>Notifications</span>
+        <span class="tab-badge unread-badge" id="badgeNotifsCount" style="display:none;">0</span>
+      </button>
+
+      <button type="button" class="nav-tab-btn" data-tab="profile" id="tabBtnProfile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- Topbar Actions & User Profile -->
+    <div class="vendor-user-actions">
+      <button type="button" class="notif-bell-btn" id="notifBellBtn" title="View Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-badge-dot" id="bellBadgeDot"></span>
+      </button>
+
+      <div class="user-profile-pill" id="vendorProfilePill">
+        <div class="avatar-circle-v" id="topbarAvatar">V</div>
+        <span class="user-display-name" id="topbarDisplayName">Vendor Partner</span>
+        <span class="role-tag-vendor">VENDOR</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+
+        <!-- Dropdown Menu -->
+        <div class="user-dropdown-pane" id="vendorDropdownMenu">
+          <div style="padding: 6px 12px; font-size: 0.72rem; color: #64748b; font-weight: 700; letter-spacing:0.04em;">VENDOR ACCOUNT</div>
+          <button type="button" class="dropdown-action" onclick="switchVendorTab('works')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Assigned Works
+          </button>
+          <button type="button" class="dropdown-action" onclick="switchVendorTab('notifications')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Notifications
+          </button>
+          <button type="button" class="dropdown-action" onclick="switchVendorTab('profile')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            My Profile
+          </button>
+          <div style="height: 1px; background: rgba(255,255,255,0.08); margin: 4px 0;"></div>
+          <button type="button" class="dropdown-action" id="vendorLogoutBtn" style="color: #f87171;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <!-- 2. MAIN VENDOR DASHBOARD CONTAINER                                -->
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <main class="vendor-container">
+
+    <!-- HERO WELCOME BANNER -->
+    <section class="hero-card" aria-label="Welcome">
+      <div class="hero-top-row">
+        <span class="live-indicator">
+          <span class="pulse-dot-green"></span>
+          Live Partner Portal
+        </span>
+        <button type="button" class="btn-secondary" id="refreshDashboardBtn" style="padding: 4px 12px; font-size: 0.76rem;">
+          ↻ Refresh Data
+        </button>
+      </div>
+      <h1 class="hero-title">Welcome back, <span id="heroVendorName">Partner</span>!</h1>
+      <p class="hero-sub" id="heroVendorSub">
+        Track your assigned event works, manage contract commitments, and stay updated with real-time operational notifications.
+      </p>
+    </section>
+
+    <!-- KPI METRICS ROW -->
+    <section class="kpi-grid" aria-label="Metrics Overview">
+      <!-- Total Assigned Works -->
+      <div class="kpi-card">
+        <div class="kpi-icon-circle kpi-blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-val" id="metricAssignedWorks">0</span>
+          <span class="kpi-lbl">Assigned Works</span>
+        </div>
+      </div>
+
+      <!-- Active Contracts -->
+      <div class="kpi-card">
+        <div class="kpi-icon-circle kpi-purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-val" id="metricActiveContracts">0</span>
+          <span class="kpi-lbl">Active Contracts</span>
+        </div>
+      </div>
+
+      <!-- Completed Engagements -->
+      <div class="kpi-card">
+        <div class="kpi-icon-circle kpi-emerald">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-val" id="metricCompletedWorks">0</span>
+          <span class="kpi-lbl">Completed Works</span>
+        </div>
+      </div>
+
+      <!-- Total Remuneration Value -->
+      <div class="kpi-card">
+        <div class="kpi-icon-circle kpi-amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-val" id="metricTotalValue">₹0</span>
+          <span class="kpi-lbl">Contracted Value</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 1: ASSIGNED WORKS                                         -->
+    <!-- ═════════════════════════════════════════════════════════════════ -->
+    <section class="dashboard-pane active" id="pane-works">
+      <div class="pane-header-row">
+        <div class="pane-title-group">
+          <h2>Assigned Event Works &amp; Tasks</h2>
+          <p>Deliverables, catering, audio, security, and service commitments assigned to your account by the Organizer.</p>
+        </div>
+        <div class="pane-controls">
+          <div class="search-box-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" id="searchWorksInput" placeholder="Filter assigned works..." />
+          </div>
+          <div class="filter-pills-row">
+            <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="contracted">Contracted</button>
+            <button class="filter-pill" data-filter="pending">Pending</button>
+            <button class="filter-pill" data-filter="completed">Completed</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid of Assigned Works -->
+      <div class="works-grid" id="assignedWorksList">
+        <!-- Rendered dynamically by JS -->
+        <div class="empty-state-box">
+          <div class="empty-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="empty-title">Loading assigned works...</h3>
+          <p class="empty-desc">Fetching works and tasks assigned to your vendor account.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 2: NOTIFICATIONS                                          -->
+    <!-- ═════════════════════════════════════════════════════════════════ -->
+    <section class="dashboard-pane" id="pane-notifications">
+      <div class="pane-header-row">
+        <div class="pane-title-group">
+          <h2>Vendor Notifications &amp; Alerts</h2>
+          <p>Real-time updates regarding new event assignments, executed contracts, and schedule changes.</p>
+        </div>
+        <button type="button" class="btn-secondary" id="markAllReadBtn">
+          ✓ Mark All as Read
+        </button>
+      </div>
+
+      <!-- Notifications List -->
+      <div class="notifs-list-container" id="vendorNotifsList">
+        <!-- Rendered dynamically by JS -->
+        <div class="empty-state-box">
+          <div class="empty-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <h3 class="empty-title">No notifications yet</h3>
+          <p class="empty-desc">When an Admin or Organizer assigns you work or updates a contract, you'll receive real-time notifications here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 3: VENDOR PROFILE                                         -->
+    <!-- ═════════════════════════════════════════════════════════════════ -->
+    <section class="dashboard-pane" id="pane-profile">
+      <div class="pane-header-row">
+        <div class="pane-title-group">
+          <h2>Vendor Profile Information</h2>
+          <p>Your registered business profile, contact details, and service specializations provided during account creation.</p>
+        </div>
+        <button type="button" class="btn-primary" id="openEditProfileBtn">
+          ✎ Edit Profile Details
+        </button>
+      </div>
+
+      <div class="profile-card-main">
+        <div class="profile-top-header">
+          <div class="profile-avatar-block">
+            <div class="profile-big-avatar" id="profAvatar">V</div>
+            <div class="profile-name-group">
+              <h3 id="profCompanyName">Vendor Company</h3>
+              <div class="profile-badge-row">
+                <span class="verified-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Verified Vendor Partner
+                </span>
+                <span class="service-pill-tag" id="profServiceTag">Event Services</span>
+                <span class="status-badge status-contracted" id="profStatusBadge">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-info-grid">
+          <div class="profile-field-item">
+            <span class="profile-field-label">Contact Person</span>
+            <span class="profile-field-value" id="profContactPerson">--</span>
+          </div>
+          <div class="profile-field-item">
+            <span class="profile-field-label">Official Email</span>
+            <span class="profile-field-value" id="profContactEmail">--</span>
+          </div>
+          <div class="profile-field-item">
+            <span class="profile-field-label">Contact Phone</span>
+            <span class="profile-field-value" id="profContactPhone">--</span>
+          </div>
+          <div class="profile-field-item">
+            <span class="profile-field-label">Service Specialization</span>
+            <span class="profile-field-value" id="profServiceType">--</span>
+          </div>
+          <div class="profile-field-item">
+            <span class="profile-field-label">Partner ID</span>
+            <span class="profile-field-value" id="profVendorId" style="font-family: monospace; color: #38bdf8;">--</span>
+          </div>
+          <div class="profile-field-item">
+            <span class="profile-field-label">Member Since</span>
+            <span class="profile-field-value" id="profJoinedDate">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL 1: WORK DETAILS MODAL                                        -->
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="workDetailsModal">
+    <div class="modal-container">
+      <div class="modal-header-row">
+        <h3 class="modal-title" id="mdlWorkTitle">Work Details</h3>
+        <button class="modal-close-btn" id="closeWorkDetailsBtn">&times;</button>
+      </div>
+      <div id="mdlWorkBody">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="closeWorkDetailsFooterBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL 2: EDIT PROFILE MODAL                                        -->
+  <!-- ═════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-container">
+      <div class="modal-header-row">
+        <h3 class="modal-title">Edit Vendor Profile</h3>
+        <button class="modal-close-btn" id="closeEditProfileBtn">&times;</button>
+      </div>
+      <form id="editProfileForm">
+        <div class="form-group">
+          <label class="form-label">Company / Business Name *</label>
+          <input type="text" id="editCompanyName" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Person Name *</label>
+          <input type="text" id="editContactPerson" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Specialization</label>
+          <select id="editServiceType" class="form-select">
+            <option value="Audio & Sound Engineering">Audio & Sound Engineering</option>
+            <option value="Catering & Food">Catering & Food</option>
+            <option value="Visual & Lighting">Visual & Lighting</option>
+            <option value="Security & Logistics">Security & Logistics</option>
+            <option value="Venue Decor & Setup">Venue Decor & Setup</option>
+            <option value="Photography & Media">Photography & Media</option>
+            <option value="Event Services">Event Services</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Phone Number</label>
+          <input type="tel" id="editContactPhone" class="form-input" placeholder="+91 98765 43210" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelEditProfileBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="vendor-dashboard.js"></script>
+</body>
+</html>
